@@ -1,22 +1,20 @@
 # VTuber Production Skill
 
-[한국어](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[English](README.en.md) · [변경 기록](CHANGELOG.md) · [보안 안내](SECURITY.md)
 
-A reusable Codex Agent Skill for planning and reviewing 2D VTuber production.
-It includes Python helpers for mesh area regression, normalized eye/viseme and
-motion controls, PNG alpha comparison, file hashes and evidence triage, and an
-optional local Chromium probe. It contains no character art or model.
+2D 버튜버 모델의 제작 절차와 품질 검사를 재사용하는 Codex Agent Skill이야.
+메시 면적 회귀, 눈·입·물리 제어값, PNG 알파 비교, 해시와 증빙 점검,
+선택형 로컬 Chromium 검사 도구를 제공해. 캐릭터 원화·PSD·텍스처·모델은 들어 있지 않아.
 
-## Install and run
+## 설치와 사용
 
-Download the versioned ZIP and its SHA-256 sidecar from Releases. Check the
-digest before unpacking it. The archive expands to one `vtuber-production/`
-folder. Choose either your project's `.agents/skills/` (one repository) or
-`~/.agents/skills/` (user scope). Back up an existing copy before replacing it.
+릴리즈 ZIP과 SHA-256 파일을 같은 폴더에 받은 뒤 체크섬을 대조해.
+저장소에만 적용하려면 `.agents/skills/`, 계정의 로컬 프로젝트에서 공통으로 쓰려면
+`~/.agents/skills/`에 풀면 돼. 기존 폴더는 덮어쓰기 전에 백업해.
 
 ```sh
 sha256sum -c vtuber-production-v1.0.0.zip.sha256
-# On macOS use: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
+# macOS: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
 mkdir -p .agents/skills
 unzip -n vtuber-production-v1.0.0.zip -d .agents/skills
 cd .agents/skills/vtuber-production
@@ -24,32 +22,22 @@ python3 -B -m unittest discover -s tests -v
 python3 -B scripts/mesh.py
 ```
 
-From a source checkout, use the same test commands at its root; to install
-manually, copy the checkout contents into a folder named `vtuber-production`.
-On Windows use `Get-FileHash -Algorithm SHA256`, compare its output with
-the sidecar, then use `Expand-Archive` and `py -3` instead of `unzip` and `python3`.
+Windows는 PowerShell의 `Get-FileHash -Algorithm SHA256`과
+`Expand-Archive`, Python 실행에는 `py -3`를 사용해. 새 Codex 세션에서
+`/skills`를 확인하고 예시처럼 직접 호출해.
 
-Start a new Codex session in the target project. Confirm the skill appears in
-`/skills` and explicitly invoke it:
+> $vtuber-production 합성 메시 검사를 실행하고 삼각형 수, 실패 수,
+> 실모델에서 다시 확인할 부분을 알려줘.
 
-> $vtuber-production Run the synthetic mesh check and report triangle count,
-> failures, and what still requires a real avatar.
+표준 도구는 Python 3.10 이상에서 동작하며 PNG에는 호환 Pillow, 브라우저
+검사에는 별도 Playwright·Chromium이 필요해. 자세한 명령은 [영문 설치 안내](README.en.md)를 참고해.
 
-Python 3.10+ is supported by the standard-library tools. Optional PNG tests
-require a compatible Pillow version. The optional Chromium integration test
-requires Playwright Python 1.48+ and its Chromium runtime:
-`python3 -m playwright install chromium` followed by
-`python3 -B tests/browser_probe.py`. See [Security](SECURITY.md) before using the
-network probe on an app. It is not an isolation boundary.
+## 지원 범위
 
-## Scope
+- **제공:** [SKILL.md](SKILL.md), [체크리스트](CHECKLIST.md), 합성 예제와 검사 스크립트.
+- **설계 안내만 제공:** PSD, MediaPipe, WebGL, OBS. 공식 Live2D Cubism SDK,
+  캐릭터 렌더러, 얼굴 추적 모델을 동봉하지 않아.
+- **향후 계획:** [Blender·VRM 1.0·ARKit](references/future-vrm.md). VRM 제작·내보내기
+  및 iPhone 얼굴 추적은 아직 구현하거나 검증하지 않았어.
 
-- **Included:** [skill instructions](SKILL.md), [workflow checklist](CHECKLIST.md),
-  synthetic examples and deterministic test helpers.
-- **Guidance only:** PSD planning, MediaPipe, WebGL and OBS integration. No
-  PSD editor, full renderer, face tracking model, or Live2D Cubism SDK is shipped.
-- **Planned only:** [Blender, VRM 1.0 and an ARKit adapter](references/future-vrm.md).
-  No VRM generation, export, or iPhone face-tracking implementation is included.
-
-Original project material: [Apache-2.0](LICENSE). External tools, standards,
-and their model weights retain their own terms; see [Third-party notices](THIRD_PARTY_NOTICES.md).
+원본 코드와 문서는 [Apache-2.0](LICENSE), 외부 도구는 [각자의 조건](THIRD_PARTY_NOTICES.md)을 따라.
