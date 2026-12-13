@@ -1,0 +1,55 @@
+# VTuber Production Skill
+
+[한국어](README.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+A reusable Codex Agent Skill for planning and reviewing 2D VTuber production.
+It includes Python helpers for mesh area regression, normalized eye/viseme and
+motion controls, PNG alpha comparison, file hashes and evidence triage, and an
+optional local Chromium probe. It contains no character art or model.
+
+## Install and run
+
+Download the versioned ZIP and its SHA-256 sidecar from Releases. Check the
+digest before unpacking it. The archive expands to one `vtuber-production/`
+folder. Choose either your project's `.agents/skills/` (one repository) or
+`~/.agents/skills/` (user scope). Back up an existing copy before replacing it.
+
+```sh
+sha256sum -c vtuber-production-v1.0.0.zip.sha256
+# On macOS use: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
+mkdir -p .agents/skills
+unzip -n vtuber-production-v1.0.0.zip -d .agents/skills
+cd .agents/skills/vtuber-production
+python3 -B -m unittest discover -s tests -v
+python3 -B scripts/mesh.py
+```
+
+From a source checkout, use the same test commands at its root; to install
+manually, copy the checkout contents into a folder named `vtuber-production`.
+On Windows use `Get-FileHash -Algorithm SHA256`, compare its output with
+the sidecar, then use `Expand-Archive` and `py -3` instead of `unzip` and `python3`.
+
+Start a new Codex session in the target project. Confirm the skill appears in
+`/skills` and explicitly invoke it:
+
+> $vtuber-production Run the synthetic mesh check and report triangle count,
+> failures, and what still requires a real avatar.
+
+Python 3.10+ is supported by the standard-library tools. Optional PNG tests
+require a compatible Pillow version. The optional Chromium integration test
+requires Playwright Python 1.48+ and its Chromium runtime:
+`python3 -m playwright install chromium` followed by
+`python3 -B tests/browser_probe.py`. See [Security](SECURITY.md) before using the
+network probe on an app. It is not an isolation boundary.
+
+## Scope
+
+- **Included:** [skill instructions](SKILL.md), [workflow checklist](CHECKLIST.md),
+  synthetic examples and deterministic test helpers.
+- **Guidance only:** PSD planning, MediaPipe, WebGL and OBS integration. No
+  PSD editor, full renderer, face tracking model, or Live2D Cubism SDK is shipped.
+- **Planned only:** [Blender, VRM 1.0 and an ARKit adapter](references/future-vrm.md).
+  No VRM generation, export, or iPhone face-tracking implementation is included.
+
+Original project material: [Apache-2.0](LICENSE). External tools, standards,
+and their model weights retain their own terms; see [Third-party notices](THIRD_PARTY_NOTICES.md).
