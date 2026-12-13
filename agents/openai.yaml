@@ -1,0 +1,4 @@
+interface:
+  display_name: "VTuber Production"
+  short_description: "2D VTuber 제작, 메시 리깅, 얼굴 추적과 회귀·권리 검증"
+  default_prompt: "Use $vtuber-production to inspect the current avatar project, preserve the reference artwork and verify the requested changes."
