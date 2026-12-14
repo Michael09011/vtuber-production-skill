@@ -3,3 +3,25 @@ __pycache__/
 .venv/
 dist/
 .DS_Store
+# Keep local production inputs, exports and credentials outside the skill.
+*.psd
+*.psb
+*.moc3
+*.cmo3
+*.can3
+*.png
+*.zip
+*.model3.json
+*.physics3.json
+*.exp3.json
+*.motion3.json
+*.cdi3.json
+.env*
+*.pem
+*.key
+*.psd2live.json
+*.pose3.json
+*.userdata3.json
+*.safetensors
+*.wav
+*.mp4

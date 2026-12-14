@@ -18,3 +18,9 @@ network boundary when a no-egress requirement applies.
 A file hash proves byte equality, not authorship or permission. The SBOM and
 C2PA helpers flag items for human review; a zero exit code is not a clearance
 or signature verification. Use independent proof before redistributing assets.
+
+## Local export boundary
+
+Use an isolated account or offline VM for third-party binaries. Verify upstream hashes and licenses before use. A temporary Java home does not isolate code. Never point APP, PYTHONPATH, the PSD path or a model manifest at untrusted content. JVM imports and the Python parser are executable dependencies. Header inspection cannot make hostile binary input safe. Use fresh private output paths and keep inventory filenames, comparison sheets and stderr private. A write failure may leave an incomplete directory.
+
+The optional MCP wrapper exposes a single preconfigured local export over stdio. Do not grant it network access, repository credentials, arbitrary client-controlled paths or a shared writable store. No native MCP bearer token is required by this wrapper. A public branch must contain only source, synthetic tests and documentation. Inspect all staged paths and contents, including author metadata, before pushing.

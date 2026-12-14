@@ -5,9 +5,25 @@
 A reusable Codex Agent Skill for planning and reviewing 2D VTuber production.
 It includes Python helpers for mesh area regression, normalized eye/viseme and
 motion controls, PNG alpha comparison, file hashes and evidence triage, and an
-optional local Chromium probe. It contains no character art or model.
+optional local Chromium probe. The repository includes synthetic previews only.
 
-## Install and run
+## 1.1.0 preview
+
+Use a source checkout for this unreleased version. See the [Cubism workflow](references/cubism.md) for PSD2Live CLI and stdio MCP, shader layer transfer, model inspection, paired repair, visual comparison and dynamic pose coverage. Run `python -B scripts/production.py --help` to start. The experimental binary adapter targets one Linux export toolchain. Official Editor, Viewer and VTube Studio remain unverified.
+
+## Synthetic rig demo
+
+[Seven ellipse layers](tests/export_probe.py) drive this 512 × 512 offline preview. The 72 frames sample the repaired MOC3 through PSD2Live with software texture mapping. The loop shows angle, gaze, blink and mouth controls. It is a diagnostic fixture.
+
+![Synthetic face turning and blinking](docs/demo/motion.gif)
+
+![Mouth pose and wireframes before and after repair](docs/demo/comparison.png)
+
+At mouth form −1, the highlighted mouth triangles fall from 38 to zero against an open-pose winding reference. The repaired mouth stays more open and its contour changes. Inspect expression fidelity separately. The synthetic rig passed 165 base and 1,353 additional pose checks with a 25% repair margin.
+
+**Experimental binary repair. Official Cubism Editor, Cubism Viewer and VTube Studio compatibility remains unverified.** The exporter reported mouth bounds and atlas warnings. No official runtime was used for these previews.
+
+## Install and run the stable 1.0.0 release
 
 Download the versioned ZIP and its SHA-256 sidecar from Releases. Check the
 digest before unpacking it. The archive expands to one `vtuber-production/`
@@ -46,7 +62,7 @@ network probe on an app. It is not an isolation boundary.
 
 - **Included:** [skill instructions](SKILL.md), [workflow checklist](CHECKLIST.md),
   synthetic examples and deterministic test helpers.
-- **Guidance only:** PSD planning, MediaPipe, WebGL and OBS integration. No
+- **Guidance only:** MediaPipe, WebGL and OBS integration. No
   PSD editor, full renderer, face tracking model, or Live2D Cubism SDK is shipped.
 - **Planned only:** [Blender, VRM 1.0 and an ARKit adapter](references/future-vrm.md).
   No VRM generation, export, or iPhone face-tracking implementation is included.
