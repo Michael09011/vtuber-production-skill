@@ -1,38 +1,36 @@
 # VTuber Production Skill
 
-[한국어](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[English](README.en.md) · [변경 기록](CHANGELOG.md) · [보안 안내](SECURITY.md)
 
-A reusable Codex Agent Skill for planning and reviewing 2D VTuber production.
-It includes Python helpers for mesh area regression, normalized eye/viseme and
-motion controls, PNG alpha comparison, file hashes and evidence triage, and an
-optional local Chromium probe. The repository includes synthetic previews only.
+2D 버튜버 모델의 제작 절차와 품질 검사를 재사용하는 Codex Agent Skill이야.
+메시 면적 회귀, 눈·입·물리 제어값, PNG 알파 비교, 해시와 증빙 점검,
+선택형 로컬 Chromium 검사 도구를 제공해. 공개 예시는 합성 도형 기반이야.
 
-## 1.1.0 preview
+## 1.1.0 공개 전 후보
 
-Use a source checkout for this unreleased version. See the [Cubism workflow](references/cubism.md) for PSD2Live CLI and stdio MCP, shader layer transfer, model inspection, paired repair, visual comparison and dynamic pose coverage. Run `python -B scripts/production.py --help` to start. The experimental binary adapter targets one Linux export toolchain. Official Editor, Viewer and VTube Studio remain unverified.
+이 버전은 아직 정식 릴리즈되지 않았어. 저장소의 소스에서 사용해. [표준 모델 제작 절차](references/cubism.md)에 PSD2Live CLI와 stdio MCP, 셰이더 파츠 분리, 키폼 자동 보정과 중간 보간 검사 방법을 정리했어. 먼저 `python -B scripts/production.py --help`로 명령을 확인해. 바이너리 보정은 Linux용 특정 도구 조합에서 시험한 실험 기능이야. 공식 Editor, Viewer, VTube Studio 호환성은 미검증이야.
 
-## Synthetic rig demo
+## 합성 모델 데모
 
-[Seven ellipse layers](tests/export_probe.py) drive this 512 × 512 offline preview. The 72 frames sample the repaired MOC3 through PSD2Live with software texture mapping. The loop shows angle, gaze, blink and mouth controls. It is a diagnostic fixture.
+[타원 7개로 만든 테스트 모델](tests/export_probe.py)의 전체 캔버스는 512 × 512다. 보정한 MOC3를 PSD2Live로 평가하고 텍스처를 소프트웨어로 합성했다. 72프레임 동안 고개 회전, 시선, 깜빡임, 입 움직임을 비교할 수 있다.
 
-![Synthetic face turning and blinking](docs/demo/motion.gif)
+![합성 테스트 모델의 움직임](docs/demo/motion.gif)
 
-![Mouth pose and wireframes before and after repair](docs/demo/comparison.png)
+![입 보정 전후와 삼각형 와이어프레임](docs/demo/comparison.png)
 
-At mouth form −1, the highlighted mouth triangles fall from 38 to zero against an open-pose winding reference. The repaired mouth stays more open and its contour changes. Inspect expression fidelity separately. The synthetic rig passed 165 base and 1,353 additional pose checks with a 25% repair margin.
+입 형태 −1에서 열린 입을 기준으로 뒤집히거나 퇴화한 입 삼각형이 38개에서 0개로 줄었다. 보정 후 입이 더 열린 채로 남고 윤곽이 바뀌어 표정 보존은 별도 검토가 필요하다. 합성 모델은 보정 여유 25%에서 기본 165개와 추가 1,353개 자세 검사를 통과했다.
 
-**Experimental binary repair. Official Cubism Editor, Cubism Viewer and VTube Studio compatibility remains unverified.** The exporter reported mouth bounds and atlas warnings. No official runtime was used for these previews.
+**바이너리 보정은 실험 기능이며, 공식 Cubism Editor·Cubism Viewer·VTube Studio 호환성은 미검증이다.** 출력 도구가 입 경계와 아틀라스 경고를 남겼다. 공식 런타임을 사용한 영상은 아니다.
 
-## Install and run the stable 1.0.0 release
+## 안정판 1.0.0 설치와 사용
 
-Download the versioned ZIP and its SHA-256 sidecar from Releases. Check the
-digest before unpacking it. The archive expands to one `vtuber-production/`
-folder. Choose either your project's `.agents/skills/` (one repository) or
-`~/.agents/skills/` (user scope). Back up an existing copy before replacing it.
+릴리즈 ZIP과 SHA-256 파일을 같은 폴더에 받은 뒤 체크섬을 대조해.
+저장소에만 적용하려면 `.agents/skills/`, 계정의 로컬 프로젝트에서 공통으로 쓰려면
+`~/.agents/skills/`에 풀면 돼. 기존 폴더는 덮어쓰기 전에 백업해.
 
 ```sh
 sha256sum -c vtuber-production-v1.0.0.zip.sha256
-# On macOS use: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
+# macOS: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
 mkdir -p .agents/skills
 unzip -n vtuber-production-v1.0.0.zip -d .agents/skills
 cd .agents/skills/vtuber-production
@@ -40,32 +38,22 @@ python3 -B -m unittest discover -s tests -v
 python3 -B scripts/mesh.py
 ```
 
-From a source checkout, use the same test commands at its root; to install
-manually, copy the checkout contents into a folder named `vtuber-production`.
-On Windows use `Get-FileHash -Algorithm SHA256`, compare its output with
-the sidecar, then use `Expand-Archive` and `py -3` instead of `unzip` and `python3`.
+Windows는 PowerShell의 `Get-FileHash -Algorithm SHA256`과
+`Expand-Archive`, Python 실행에는 `py -3`를 사용해. 새 Codex 세션에서
+`/skills`를 확인하고 예시처럼 직접 호출해.
 
-Start a new Codex session in the target project. Confirm the skill appears in
-`/skills` and explicitly invoke it:
+> $vtuber-production 합성 메시 검사를 실행하고 삼각형 수, 실패 수,
+> 실모델에서 다시 확인할 부분을 알려줘.
 
-> $vtuber-production Run the synthetic mesh check and report triangle count,
-> failures, and what still requires a real avatar.
+표준 도구는 Python 3.10 이상에서 동작하며 PNG에는 호환 Pillow, 브라우저
+검사에는 별도 Playwright·Chromium이 필요해. 자세한 명령은 [영문 설치 안내](README.en.md)를 참고해.
 
-Python 3.10+ is supported by the standard-library tools. Optional PNG tests
-require a compatible Pillow version. The optional Chromium integration test
-requires Playwright Python 1.48+ and its Chromium runtime:
-`python3 -m playwright install chromium` followed by
-`python3 -B tests/browser_probe.py`. See [Security](SECURITY.md) before using the
-network probe on an app. It is not an isolation boundary.
+## 지원 범위
 
-## Scope
+- **제공:** [SKILL.md](SKILL.md), [체크리스트](CHECKLIST.md), 합성 예제와 검사 스크립트.
+- **설계 안내만 제공:** MediaPipe, WebGL, OBS. 공식 Live2D Cubism SDK,
+  캐릭터 렌더러, 얼굴 추적 모델을 동봉하지 않아.
+- **향후 계획:** [Blender·VRM 1.0·ARKit](references/future-vrm.md). VRM 제작·내보내기
+  및 iPhone 얼굴 추적은 아직 구현하거나 검증하지 않았어.
 
-- **Included:** [skill instructions](SKILL.md), [workflow checklist](CHECKLIST.md),
-  synthetic examples and deterministic test helpers.
-- **Guidance only:** MediaPipe, WebGL and OBS integration. No
-  PSD editor, full renderer, face tracking model, or Live2D Cubism SDK is shipped.
-- **Planned only:** [Blender, VRM 1.0 and an ARKit adapter](references/future-vrm.md).
-  No VRM generation, export, or iPhone face-tracking implementation is included.
-
-Original project material: [Apache-2.0](LICENSE). External tools, standards,
-and their model weights retain their own terms; see [Third-party notices](THIRD_PARTY_NOTICES.md).
+원본 코드와 문서는 [Apache-2.0](LICENSE), 외부 도구는 [각자의 조건](THIRD_PARTY_NOTICES.md)을 따라.
