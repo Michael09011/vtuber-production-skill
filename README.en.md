@@ -7,9 +7,9 @@ It includes Python helpers for mesh area regression, normalized eye/viseme and
 motion controls, PNG alpha comparison, file hashes and evidence triage, and an
 optional local Chromium probe. The repository includes synthetic previews only.
 
-## 1.1.0 preview
+## What’s new in v1.1.0
 
-Use a source checkout for this unreleased version. See the [Cubism workflow](references/cubism.md) for PSD2Live CLI and stdio MCP, shader layer transfer, model inspection, paired repair, visual comparison and dynamic pose coverage. Run `python -B scripts/production.py --help` to start. The experimental binary adapter targets one Linux export toolchain. Official Editor, Viewer and VTube Studio remain unverified.
+See the [Cubism workflow](references/cubism.md) for PSD2Live CLI and stdio MCP, shader layer transfer, model inspection, paired repair, visual comparison and dynamic pose coverage. Run `python -B scripts/production.py --help` to start. The experimental binary adapter targets one Linux export toolchain. Official Editor, Viewer and VTube Studio remain unverified.
 
 ## Synthetic rig demo
 
@@ -23,7 +23,7 @@ At mouth form −1, the highlighted mouth triangles fall from 38 to zero against
 
 **Experimental binary repair. Official Cubism Editor, Cubism Viewer and VTube Studio compatibility remains unverified.** The exporter reported mouth bounds and atlas warnings. No official runtime was used for these previews.
 
-## Install and run the stable 1.0.0 release
+## Install and run v1.1.0
 
 Download the versioned ZIP and its SHA-256 sidecar from Releases. Check the
 digest before unpacking it. The archive expands to one `vtuber-production/`
@@ -31,10 +31,10 @@ folder. Choose either your project's `.agents/skills/` (one repository) or
 `~/.agents/skills/` (user scope). Back up an existing copy before replacing it.
 
 ```sh
-sha256sum -c vtuber-production-v1.0.0.zip.sha256
-# On macOS use: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
+sha256sum -c vtuber-production-v1.1.0.zip.sha256
+# On macOS use: shasum -a 256 -c vtuber-production-v1.1.0.zip.sha256
 mkdir -p .agents/skills
-unzip -n vtuber-production-v1.0.0.zip -d .agents/skills
+unzip -n vtuber-production-v1.1.0.zip -d .agents/skills
 cd .agents/skills/vtuber-production
 python3 -B -m unittest discover -s tests -v
 python3 -B scripts/mesh.py

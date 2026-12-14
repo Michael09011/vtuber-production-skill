@@ -6,9 +6,9 @@
 메시 면적 회귀, 눈·입·물리 제어값, PNG 알파 비교, 해시와 증빙 점검,
 선택형 로컬 Chromium 검사 도구를 제공해. 공개 예시는 합성 도형 기반이야.
 
-## 1.1.0 공개 전 후보
+## v1.1.0에서 추가된 기능
 
-이 버전은 아직 정식 릴리즈되지 않았어. 저장소의 소스에서 사용해. [표준 모델 제작 절차](references/cubism.md)에 PSD2Live CLI와 stdio MCP, 셰이더 파츠 분리, 키폼 자동 보정과 중간 보간 검사 방법을 정리했어. 먼저 `python -B scripts/production.py --help`로 명령을 확인해. 바이너리 보정은 Linux용 특정 도구 조합에서 시험한 실험 기능이야. 공식 Editor, Viewer, VTube Studio 호환성은 미검증이야.
+[표준 모델 제작 절차](references/cubism.md)에 PSD2Live CLI와 stdio MCP, 셰이더 파츠 분리, 키폼 자동 보정과 중간 보간 검사 방법을 정리했어. 먼저 `python -B scripts/production.py --help`로 명령을 확인해. 바이너리 보정은 Linux용 특정 도구 조합에서 시험한 실험 기능이야. 공식 Editor, Viewer, VTube Studio 호환성은 미검증이야.
 
 ## 합성 모델 데모
 
@@ -22,17 +22,17 @@
 
 **바이너리 보정은 실험 기능이며, 공식 Cubism Editor·Cubism Viewer·VTube Studio 호환성은 미검증이다.** 출력 도구가 입 경계와 아틀라스 경고를 남겼다. 공식 런타임을 사용한 영상은 아니다.
 
-## 안정판 1.0.0 설치와 사용
+## v1.1.0 설치와 사용
 
 릴리즈 ZIP과 SHA-256 파일을 같은 폴더에 받은 뒤 체크섬을 대조해.
 저장소에만 적용하려면 `.agents/skills/`, 계정의 로컬 프로젝트에서 공통으로 쓰려면
 `~/.agents/skills/`에 풀면 돼. 기존 폴더는 덮어쓰기 전에 백업해.
 
 ```sh
-sha256sum -c vtuber-production-v1.0.0.zip.sha256
-# macOS: shasum -a 256 -c vtuber-production-v1.0.0.zip.sha256
+sha256sum -c vtuber-production-v1.1.0.zip.sha256
+# macOS: shasum -a 256 -c vtuber-production-v1.1.0.zip.sha256
 mkdir -p .agents/skills
-unzip -n vtuber-production-v1.0.0.zip -d .agents/skills
+unzip -n vtuber-production-v1.1.0.zip -d .agents/skills
 cd .agents/skills/vtuber-production
 python3 -B -m unittest discover -s tests -v
 python3 -B scripts/mesh.py

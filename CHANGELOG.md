@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 · Unreleased
+## 1.1.0
 
 - Added a local PSD2Live CLI and constrained stdio MCP wrapper, optional PNG-to-PSD assembly, SHA-256 inventories and visual difference sheets.
 - Added model reference checks, experimental paired keyform projection, analytic edge tests, parameter-driven pose sweeps and independent physics output checks.
