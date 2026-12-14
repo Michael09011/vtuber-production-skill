@@ -1,0 +1,83 @@
+name: Publish vetted VTuber Skill v1.1.0
+on:
+  push:
+    branches: ['release/v1.1.0-vtuber-skill']
+    paths: ['.github/workflows/publish-v110.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-vtuber-skill-v110
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Michael09011/vtuber-production-skill'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_SHA: 49babeca9125ad0426561a2a795490e27b99948e
+      TAG: v1.1.0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 49babeca9125ad0426561a2a795490e27b99948e
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source and wait for main CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$RELEASE_SHA"
+          for i in $(seq 1 30); do
+            state=$(gh api -X GET "repos/$GH_REPO/actions/workflows/test.yml/runs" -f head_sha="$RELEASE_SHA" -f branch=main -f event=push --jq '.workflow_runs[0].conclusion // "pending"')
+            case "$state" in
+              success) break ;;
+              pending|"") sleep 8 ;;
+              *) echo "Main CI: $state"; exit 1 ;;
+            esac
+          done
+          test "$state" = success
+          sha256sum --quiet -c SHA256SUMS.txt
+          test -z "$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name == "v1.1.0") | .id')"
+          test -z "$(git tag --list "$TAG")"
+      - name: Package and validate the install archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/skill-release"
+          mkdir "$d"
+          git archive --format=zip --prefix=vtuber-production/ "$RELEASE_SHA" > "$d/vtuber-production-v1.1.0.zip"
+          cd "$d"
+          sha256sum vtuber-production-v1.1.0.zip > vtuber-production-v1.1.0.zip.sha256
+          unzip -tq vtuber-production-v1.1.0.zip
+          unzip -q vtuber-production-v1.1.0.zip -d unpacked
+          cd unpacked/vtuber-production
+          sha256sum --quiet -c SHA256SUMS.txt
+          python3 -B -m unittest discover -s tests -v
+          python3 -B scripts/production.py --help
+      - name: Verify draft assets before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/skill-release"
+          cd "$d"
+          cat > notes.md <<'EOF'
+          ## VTuber Production Skill v1.1.0
+          - Added local PSD2Live CLI and constrained stdio MCP guidance, PNG-to-PSD assembly, and SHA-256 inventories.
+          - Added model-reference checks, experimental keyform repair, and synthetic pose and visual comparisons.
+          - Includes synthetic demos only. No SION assets, model files, external runtime or Live2D SDK are bundled.
+          - The binary adapter is experimental and was tested with a specific Linux export toolchain. This release does not establish compatibility with Cubism Editor, Cubism Viewer or VTube Studio.
+          
+          Download the install ZIP and its SHA-256 sidecar. Verify the archive before extracting it into `.agents/skills/`. See the repository README for Korean and English instructions.
+          EOF
+          gh release create "$TAG" vtuber-production-v1.1.0.zip vtuber-production-v1.1.0.zip.sha256 --target "$RELEASE_SHA" --draft --title "VTuber Production Skill v1.1.0" --notes-file notes.md
+          mkdir remote
+          gh release download "$TAG" --pattern 'vtuber-production-v1.1.0.zip*' --dir remote
+          cmp vtuber-production-v1.1.0.zip remote/vtuber-production-v1.1.0.zip
+          cmp vtuber-production-v1.1.0.zip.sha256 remote/vtuber-production-v1.1.0.zip.sha256
+          (cd remote && sha256sum -c vtuber-production-v1.1.0.zip.sha256)
+          gh release edit "$TAG" --draft=false --latest
+          gh release view "$TAG" --json url,isDraft,isPrerelease,tagName,assets
