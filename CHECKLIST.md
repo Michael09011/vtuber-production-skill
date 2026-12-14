@@ -22,3 +22,6 @@
 - [ ] CMO3·MOC3 일반 키폼 좌표 대조, 보정 전후 실제 검사 수와 실패 수, 누락 역할
 - [ ] 양쪽 헤어 출력과 교차 영향, 눈꺼풀 경계·입술선, 회전·발화·표정 비교 시트
 - [ ] Editor 재저장, Viewer·VTube Studio 실동작, 실제 시간 물리 복귀 각각 기록
+- [ ] 같은 확대율·자세로 화면 크롭과 파츠 이음새를 구분. Z 기울임 단독과 X/Y 복합 자세를 재현.
+- [ ] 텍스처 RGB·알파와 마스크·그리기 순서·ArtMesh·디포머를 분리 진단. PSD 교체 후 기존 리깅·립싱크·머리카락 물리는 각각 재확인.
+- [ ] [기존 Cubism 리깅의 파츠 경계 수정 절차](references/cubism.md#5-repair-part-boundaries-on-an-existing-cubism-rig) 참고. 내보내기 성공과 Viewer·VTube Studio 실검증을 구분.

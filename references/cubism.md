@@ -1,4 +1,4 @@
-# PSD to Cubism · v1.1.0 pre-release
+# PSD to Cubism
 
 Use a private workspace outside the checkout. Keep source, export, repair and QA folders separate. Read [security](../SECURITY.md) and [licenses](../THIRD_PARTY_NOTICES.md) first. Supply only trusted local inputs. Never accept a license or upload a model on a user's behalf.
 
@@ -92,6 +92,17 @@ The comparison sheet shows before, after, absolute RGB differences and alpha dif
 - Reject missing meshes, nonfinite coordinates and neutral double areas at or below 0.0001 in magnitude. A sign change or collapse relative to neutral fails the pose. Exit 2 reports failed samples. Any other nonzero exit must also block acceptance. Inspect the first failing sample per mesh.
 - Optional --physics takes a map like `{"SwingA":"LockA","SwingB":"LockB"}`. Use one independent output per mesh. The probe checks physics membership, moves each output to both endpoints and rejects missing motion or cross-coupling above 0.00001 coordinate units. It does not simulate dynamics.
 - Record before/after counts, export warnings, source hashes, tool versions and unmet gates. Local structural tests cannot verify official binary compatibility, clipping, visual fidelity or time-dependent spring return.
+
+## 5. Repair part boundaries on an existing Cubism rig
+
+Use this manual workflow when a model already tracks correctly but shows seams or clipped art. Do not regenerate the rig to fix a local texture defect.
+
+1. **Reproduce and isolate.** Keep the affected part fully inside the viewport. Match framing, zoom, background, and parameter values for every before/after pair. Compare neutral, left and right roll (`ParamAngleZ` where mapped), then roll combined with X/Y. An edge that still splits inside the viewport is not explained by screen cropping alone.
+2. **Choose the smallest repair.** Inspect the suspect layer's RGB and alpha with overlapping parts hidden before editing the mesh. A skin-colored strip baked into a brow or eye texture, or collar pixels carried by a head layer, calls for a local texture or overlap correction. If the isolated texture is clean, check clipping masks, draw order, ArtMesh coverage, and deformer alignment separately. Do not count a reduced tracking range as a seam fix.
+3. **Replace the PSD in a project copy.** Keep the canvas, layer names, hierarchy, and layer bounds/offsets stable where needed for matching. Apply a targeted pixel/alpha edit to a copy, then replace the linked PSD in the existing Cubism project rather than creating a new model. Review layer matches before saving. Reload the saved project and check bindings and visual poses; layer matching alone does not prove that the old rig still behaves the same.
+4. **Re-export and verify separately.** Export a fresh MOC3 and keep it with its matching model manifest, textures, and required expression, motion and physics files. Retest neutral and both tilt directions, mixed angles, blink, gaze, mouth open/closed and lip sync, and independent hair motion. Record residual defects and mark Editor export, Viewer rendering and VTube Studio tracking separately. Successful export or a clean numeric mesh check does not establish player compatibility.
+
+Keep the before/after images, model files, source artwork, and project-specific paths private unless their owner explicitly approves sharing. A case-specific texture edit is not a general-purpose patch or proof of automatic repair.
 
 ## Observed failures and evidence
 
