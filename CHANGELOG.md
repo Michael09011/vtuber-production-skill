@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Documented manual boundary diagnosis and in-place PSD replacement on a copy of an existing Cubism rig, with separate export and player verification gates. No automation or assets were added.
+
 ## 1.1.0
 
 - Added a local PSD2Live CLI and constrained stdio MCP wrapper, optional PNG-to-PSD assembly, SHA-256 inventories and visual difference sheets.
